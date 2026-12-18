@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-void: #050507;
+    --bg-surface: #0b0b0e;
+    --bg-elevated: #121217;
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --border-silver: rgba(212, 212, 216, 0.28);
+    --silver-light: #f4f4f5;
+    --silver-mid: #a1a1aa;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #050507;
+    color: #ffffff;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    background-color: #050507;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: 'Orbitron', 'Space Grotesk', sans-serif;
+}
+
+.font-tech {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+/* Metallic Silver Text & Buttons matching mockups */
+.text-metallic {
+  background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 45%, #71717a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.btn-metallic {
+  background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 60%, #c4c4cc 100%);
+  color: #050507;
+  box-shadow: 0 4px 24px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-metallic:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 30px rgba(255, 255, 255, 0.22), inset 0 1px 0 #ffffff;
+  filter: brightness(1.04);
+}
+
+.btn-metallic:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.btn-ghost-silver {
+  background: rgba(15, 15, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #f4f4f5;
+  backdrop-filter: blur(12px);
+  transition: all 0.2s ease;
+}
+
+.btn-ghost-silver:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 22px rgba(255, 255, 255, 0.1);
+}
+
+.glass-panel {
+  background: linear-gradient(145deg, rgba(20, 20, 26, 0.86) 0%, rgba(10, 10, 14, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+}
+
+.glass-card {
+  background: linear-gradient(160deg, rgba(22, 22, 28, 0.85) 0%, rgba(11, 11, 15, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.26);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.85), 0 0 28px -8px rgba(255, 255, 255, 0.09);
+}
+
+/* Silver Light-Ray Background Accent */
+.sabarz-rays-bg {
+  background-image:
+    radial-gradient(ellipse 60% 50% at 62% 45%, rgba(255, 255, 255, 0.08) 0%, transparent 70%),
+    linear-gradient(155deg, transparent 35%, rgba(255, 255, 255, 0.045) 49.5%, rgba(255, 255, 255, 0.14) 50%, rgba(255, 255, 255, 0.03) 50.5%, transparent 65%),
+    linear-gradient(25deg, transparent 42%, rgba(255, 255, 255, 0.03) 49.7%, rgba(255, 255, 255, 0.09) 50%, transparent 55%);
+}
+
+/* Custom Animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes pulseRing {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.015);
+  }
+}
+
+.animate-page-enter {
+  animation: fadeSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-modal-pop {
+  animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 5s ease-in-out infinite;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #07070a;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272f;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #52525b;
+}
