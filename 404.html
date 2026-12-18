@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SABARZ ATHLETIC — Redirigiendo...</title>
+    <script>
+      (function () {
+        var l = window.location;
+        var pathParts = l.pathname.split('/').filter(Boolean);
+        // Detect GitHub Pages project repo prefix vs root
+        var knownRoutes = ['tienda', 'catalog', 'producto', 'product', 'favoritos', 'favorites', 'carrito', 'cart', 'checkout', 'cuenta', 'account', 'resenas', 'reviews', 'nosotros', 'about', 'contacto', 'contact', 'admin'];
+        var routeIndex = pathParts.findIndex(function (seg) {
+          return knownRoutes.indexOf(seg.toLowerCase()) !== -1;
+        });
+        var baseParts = routeIndex === -1 ? (l.hostname.endsWith('github.io') && pathParts.length > 0 ? [pathParts[0]] : []) : pathParts.slice(0, routeIndex);
+        var routeParts = routeIndex === -1 ? [] : pathParts.slice(routeIndex);
+        var baseUrl = '/' + baseParts.join('/') + (baseParts.length ? '/' : '');
+        var hashRoute = routeParts.length ? '#/' + routeParts.join('/') : '#/';
+        l.replace(l.protocol + '//' + l.host + baseUrl + hashRoute);
+      })();
+    </script>
+  </head>
+  <body style="background:#050507;color:#fff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;">
+    <p>Cargando SABARZ ATHLETIC...</p>
+  </body>
+</html>
